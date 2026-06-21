@@ -1,0 +1,493 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --c:#FFFFFF;
+  --c2:#F8F8F8;
+  --c3:#F0F0F0;
+  --ink:#171717;
+  --s:#5A5A5A;
+  --t:#999999;
+  --b:#E2E2E2;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --mono:'DM Mono',monospace;
+}
+body{background:var(--c);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;}
+hr{border:none;border-top:1px solid var(--b);margin:0;}
+a{text-decoration:none;color:inherit;}
+
+.nav{background:#fff;border-bottom:1px solid var(--b);padding:0 48px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;}
+.nav-logo{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;}
+.nav-links{display:flex;gap:28px;}
+.nav-link{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--s);}
+.nav-link.active{color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:1px;}
+.nav-cv{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--t);}
+
+.section{padding:80px 48px;}
+.section-lg{padding:120px 48px;}
+.section-sm{padding:48px 48px;}
+.max-site{max-width:1280px;margin:0 auto;}
+.serif{font-family:var(--serif);}
+.mono{font-family:var(--mono);}
+.label{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--t);}
+
+/* HERO — pure white, text dominates */
+.hero{padding:80px 48px 100px;background:#fff;}
+.hero-name{font-family:var(--serif);font-size:clamp(56px,7.5vw,92px);line-height:.93;letter-spacing:-.03em;color:#171717;margin-bottom:20px;}
+.hero-name em{font-style:italic;}
+.hero-bio{font-size:15px;color:var(--s);line-height:1.8;max-width:560px;margin-bottom:40px;}
+.hero-links{display:flex;gap:32px;align-items:center;}
+.hero-link-primary{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#171717;border-bottom:1px solid #171717;padding-bottom:2px;}
+.hero-link-sec{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--s);}
+
+/* WORKS GRID */
+.works-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--b);}
+.work-card-full{grid-column:span 2;}
+.work-card{background:#fff;}
+.work-card-inner{padding:36px 40px 40px;}
+.wc-meta{display:flex;justify-content:space-between;margin-bottom:24px;}
+.wc-num{font-family:var(--mono);font-size:11px;color:var(--t);}
+.wc-type{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--t);}
+.wc-title{font-family:var(--serif);font-size:28px;color:#171717;line-height:1.1;margin-bottom:12px;}
+.wc-desc{font-size:13px;color:var(--s);line-height:1.75;max-width:520px;margin-bottom:24px;}
+.wc-footer{display:flex;justify-content:space-between;font-size:11px;color:var(--t);}
+
+/* image placeholders — white with thin border */
+.img-ph{background:#fff;border:1px solid var(--b);display:flex;align-items:center;justify-content:center;}
+.img-ph span{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--t);}
+
+/* CREDS */
+.creds-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-bottom:28px;}
+.cred-item p:first-child{font-size:13px;font-weight:500;color:#171717;margin-bottom:4px;line-height:1.3;}
+.cred-item p:last-child{font-size:11px;color:var(--t);}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 360px;gap:80px;align-items:start;}
+.bio-intro{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.5vw,30px);color:#171717;line-height:1.4;margin-bottom:36px;}
+.bio-p{font-size:14px;color:#171717;line-height:1.9;margin-bottom:20px;}
+.bio-em{font-family:var(--serif);font-style:italic;}
+.sidebar-row{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--b);gap:12px;}
+.sidebar-label{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--t);white-space:nowrap;}
+.sidebar-val{font-size:13px;color:#171717;text-align:right;}
+.download-row{display:flex;gap:14px;margin-top:44px;padding-top:28px;border-top:1px solid var(--b);}
+.btn-primary{padding:11px 22px;background:#171717;color:#fff;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-family:var(--sans);display:inline-flex;}
+.btn-outline{padding:10px 18px;border:1px solid var(--b);color:#171717;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-family:var(--sans);display:inline-flex;}
+
+/* WORKS TABLE */
+.works-year-row{display:grid;grid-template-columns:140px 1fr;gap:32px;}
+.year-label{font-family:var(--mono);font-size:12px;color:var(--t);padding-top:18px;}
+.work-row{display:grid;grid-template-columns:260px 120px 1fr 20px;gap:24px;padding:16px 16px;border-bottom:1px solid var(--b);align-items:center;}
+.work-row:first-child{border-top:1px solid var(--b);}
+.wr-title{font-family:var(--serif);font-style:italic;font-size:17px;color:#171717;}
+.wr-type{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--t);}
+.wr-venue{font-size:12px;color:var(--s);}
+.wr-arrow{font-size:11px;color:var(--t);}
+
+/* WORK DETAIL */
+.work-detail-header{display:grid;grid-template-columns:1fr 280px;gap:60px;padding:28px 48px 36px;}
+.wd-year{font-family:var(--mono);font-size:11px;color:var(--t);margin-bottom:12px;}
+.wd-title{font-family:var(--serif);font-size:clamp(38px,5.5vw,68px);color:#171717;line-height:.98;letter-spacing:-.02em;}
+.wd-meta-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--b);}
+.wd-meta-label{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--t);}
+.wd-meta-val{font-size:13px;color:#171717;}
+.work-body-grid{display:grid;grid-template-columns:1fr 300px;gap:80px;padding:56px 48px;}
+.work-desc p{font-size:14px;color:#171717;line-height:1.9;margin-bottom:18px;}
+.credit-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--b);}
+.credit-role{font-size:11px;color:var(--t);}
+.credit-name{font-size:12px;color:#171717;text-align:right;}
+.credits-title{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--t);margin-bottom:16px;}
+
+/* PERFORMANCES */
+.perf-header-row{display:grid;grid-template-columns:80px 260px 200px 1fr;gap:24px;padding:11px 16px;background:var(--c2);}
+.ph-cell{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--t);}
+.perf-row{display:grid;grid-template-columns:80px 260px 200px 1fr;gap:24px;padding:15px 16px;border-bottom:1px solid var(--b);align-items:baseline;}
+.pr-year{font-family:var(--mono);font-size:11px;color:var(--t);}
+.pr-work{font-family:var(--serif);font-style:italic;font-size:15px;color:#171717;}
+.pr-dir{font-size:12px;color:var(--s);}
+.pr-venue{font-size:11px;color:var(--t);}
+
+/* RESIDENCIES */
+.res-row{display:grid;grid-template-columns:200px 1fr;gap:60px;padding:44px 0;border-bottom:1px solid var(--b);}
+.res-years{font-family:var(--mono);font-size:12px;color:var(--t);margin-bottom:6px;}
+.res-inst{font-size:11px;color:var(--t);line-height:1.6;}
+.res-title{font-family:var(--serif);font-size:clamp(20px,2vw,26px);color:#171717;margin-bottom:12px;}
+.res-desc{font-size:13px;color:var(--s);line-height:1.8;max-width:580px;margin-bottom:10px;}
+.res-outcome{font-size:11px;color:var(--t);}
+
+/* PRESS */
+.press-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--b);}
+.press-card{background:#fff;padding:36px 40px;}
+.pc-meta{display:flex;justify-content:space-between;margin-bottom:18px;}
+.pc-pub{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--t);}
+.pc-type{font-size:10.5px;color:var(--t);}
+.pc-title{font-family:var(--serif);font-size:clamp(17px,1.8vw,22px);color:#171717;margin-bottom:10px;line-height:1.3;}
+.pc-excerpt{font-size:12px;color:var(--s);line-height:1.75;}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:280px 1fr;gap:80px;}
+.contact-email{font-size:15px;color:#171717;border-bottom:1px solid var(--b);padding-bottom:2px;display:inline-block;}
+.contact-section-label{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--t);margin-bottom:10px;}
+.contact-meta-block{margin-bottom:28px;}
+.form-label{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--s);margin-bottom:8px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.form-input{width:100%;padding:11px 13px;border:1px solid var(--b);background:#fff;font-family:var(--sans);font-size:13px;color:#171717;margin-bottom:18px;}
+.form-group{margin-bottom:18px;}
+.form-textarea{width:100%;padding:11px 13px;border:1px solid var(--b);background:#fff;font-family:var(--sans);font-size:13px;color:#171717;height:110px;resize:none;}
+
+/* FOOTER */
+.footer{background:#fff;border-top:1px solid var(--b);padding:64px 48px 36px;}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px;padding-bottom:44px;border-bottom:1px solid var(--b);margin-bottom:24px;}
+.footer-name{font-family:var(--serif);font-size:30px;color:#171717;line-height:1.1;margin-bottom:10px;}
+.footer-sub{font-size:12px;color:var(--s);line-height:1.7;max-width:200px;}
+.footer-nav-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--t);margin-bottom:18px;}
+.footer-nav a{display:block;font-size:12px;color:var(--s);margin-bottom:9px;}
+.footer-contact a,.footer-contact span{display:block;font-size:12px;color:var(--s);margin-bottom:7px;}
+.footer-dl-link{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--t);display:block;margin-bottom:8px;}
+.footer-bottom{display:flex;justify-content:space-between;font-size:11px;color:var(--t);}
+.page-tag{display:inline-block;background:var(--c2);border:1px solid var(--b);padding:3px 9px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--t);margin:0 48px;}
+</style>
+
+<h2 class="sr-only">Preview website Mekratingrum Hapsari dengan background putih bersih — semua halaman: homepage, about, works, detail karya, performances, residencies, press, contact, footer.</h2>
+
+<div style="font-family:var(--sans);">
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">Mekratingrum Hapsari</div>
+  <div class="nav-links">
+    <span class="nav-link">About</span>
+    <span class="nav-link active">Works</span>
+    <span class="nav-link">Performances</span>
+    <span class="nav-link">Residencies</span>
+    <span class="nav-link">Press</span>
+    <span class="nav-link">Journal</span>
+    <span class="nav-link">Contact</span>
+  </div>
+  <span class="nav-cv">CV ↗</span>
+</nav>
+
+<!-- ── HOMEPAGE ── -->
+<div class="page-tag" style="margin-top:16px;">Homepage</div>
+
+<section class="hero">
+  <div class="max-site">
+    <p class="label" style="margin-bottom:28px;">Surakarta, Indonesia — b. 1995</p>
+    <h1 class="hero-name">Mekratingrum<br><em>Hapsari</em></h1>
+    <p class="label" style="margin-bottom:20px;">Movement-Based Choreographer · Dancer · Performance Artist</p>
+    <p class="hero-bio">Her practice grows from a sensitivity to space, presence, and the subtle shifts of the body. Her work has been presented at La Biennale di Venezia, Esplanade Singapore, Dancehouse Melbourne, Asia TOPA, and Haus der Indonesischen Kulturen Berlin.</p>
+    <div class="hero-links">
+      <span class="hero-link-primary">Selected Works</span>
+      <span class="hero-link-sec">Biography</span>
+      <span class="hero-link-sec" style="color:var(--t);">CV ↗</span>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- CURRENT WORK -->
+<section class="section">
+  <div class="max-site" style="display:grid;grid-template-columns:200px 1fr;gap:60px;">
+    <div>
+      <p class="label">Current Work</p>
+      <p class="mono" style="font-size:11px;color:var(--t);margin-top:6px;">2024–2026</p>
+    </div>
+    <div>
+      <p class="label" style="margin-bottom:12px;">Naarm × Solo Dance Exchange</p>
+      <h2 class="serif" style="font-size:clamp(28px,3.5vw,42px);color:#171717;line-height:1.1;margin-bottom:18px;">Mekar yang Diam <em style="color:var(--s);">(Silent Bloom)</em></h2>
+      <p style="font-size:14px;color:var(--s);line-height:1.8;max-width:580px;margin-bottom:22px;">A quiet duet about separation and presence, developed in collaboration with Yuiko Masukawa through the Naarm/Solo Dance Exchange program with EkosDance Company and Lucy Guerin Inc. World premiere at Dancehouse, Melbourne, March 2026.</p>
+      <div style="display:flex;gap:16px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--t);">
+        <span>Dancehouse Melbourne</span><span>·</span><span>Naarm / Solo Exchange</span><span>·</span><span>Lucy Guerin Inc.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- SELECTED WORKS -->
+<section class="section">
+  <div class="max-site">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;">
+      <div>
+        <p class="label" style="margin-bottom:8px;">Archive</p>
+        <h2 class="serif" style="font-size:clamp(28px,3vw,40px);">Selected Works</h2>
+      </div>
+      <span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--s);">View All Works →</span>
+    </div>
+
+    <div class="works-grid">
+      <div class="work-card work-card-full">
+        <div class="img-ph" style="height:320px;"><span>Mekar yang Diam, 2026 — Photo documentation</span></div>
+        <div class="work-card-inner">
+          <div class="wc-meta"><span class="wc-num">01</span><span class="wc-type">Collaboration / Stage</span></div>
+          <h3 class="wc-title" style="font-size:38px;">Mekar yang Diam</h3>
+          <p class="wc-desc">A quiet duet about separation and presence, with Yuiko Masukawa. Premiered at Dancehouse, Melbourne as part of the Naarm × Solo Dance Exchange.</p>
+          <div class="wc-footer"><span>2026</span><span>Dancehouse, Melbourne</span></div>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="img-ph" style="height:200px;"><span>Gereja Muda, 2024</span></div>
+        <div class="work-card-inner" style="padding:24px 28px 28px;">
+          <div class="wc-meta"><span class="wc-num">02</span><span class="wc-type">Site-Specific</span></div>
+          <h3 class="wc-title" style="font-size:22px;">Gereja Muda</h3>
+          <p class="wc-desc" style="font-size:12px;">A performance imagining a spiritual space formed not by doctrine, but by presence. 90 minutes.</p>
+          <div class="wc-footer"><span>2024</span><span>Gereja Santo Antonius, Surakarta</span></div>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="img-ph" style="height:200px;"><span>Satu Garis Menurun, 2022</span></div>
+        <div class="work-card-inner" style="padding:24px 28px 28px;">
+          <div class="wc-meta"><span class="wc-num">03</span><span class="wc-type">Film</span></div>
+          <h3 class="wc-title" style="font-size:22px;">Satu Garis Menurun</h3>
+          <p class="wc-desc" style="font-size:12px;">A dance film contemplating inheritance through the parang batik motif. Screened at Haus der Indonesischen Kulturen, Berlin.</p>
+          <div class="wc-footer"><span>2022</span><span>Berlin, Germany</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS — slight grey background for contrast -->
+<section class="section" style="background:var(--c2);">
+  <div class="max-site">
+    <p class="label" style="margin-bottom:32px;">Has presented work at</p>
+    <div class="creds-grid">
+      <div class="cred-item"><p>La Biennale di Venezia</p><p>Venice · 2018</p></div>
+      <div class="cred-item"><p>Esplanade Theatres</p><p>Singapore · 2021–2023</p></div>
+      <div class="cred-item"><p>Dancehouse</p><p>Melbourne · 2026</p></div>
+      <div class="cred-item"><p>Asia TOPA</p><p>Melbourne · 2025</p></div>
+    </div>
+    <div class="creds-grid" style="margin-bottom:0;">
+      <div class="cred-item"><p>Haus der Indonesischen Kulturen</p><p>Berlin · 2022</p></div>
+      <div class="cred-item"><p>Taipei Arts Festival / TPAC</p><p>Taipei · 2025</p></div>
+      <div class="cred-item"><p>POOL Film Festival</p><p>Berlin · 2023</p></div>
+      <div class="cred-item"><p>Studio Plesungan</p><p>Surakarta · 2019–</p></div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- STATEMENT -->
+<section class="section-lg">
+  <div class="max-site" style="max-width:680px;">
+    <p class="label" style="margin-bottom:36px;">Artist Statement</p>
+    <blockquote style="font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.8vw,34px);color:#171717;line-height:1.4;margin-bottom:36px;">"I work with the body as a way to understand what is happening in the present. My practice grows from paying attention to small shifts, gestures, and timing."</blockquote>
+    <span class="hero-link-primary" style="font-size:11px;">Read Full Statement</span>
+  </div>
+</section>
+
+<hr>
+
+<section class="section" style="padding-top:48px;padding-bottom:48px;">
+  <div class="max-site" style="display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;">
+    <div>
+      <h2 class="serif" style="font-size:28px;margin-bottom:8px;">For bookings, collaborations,<br>and press inquiries</h2>
+      <p style="font-size:13px;color:var(--s);">Available for stage works, residencies, workshops, and international exchange.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-end;">
+      <a style="font-size:14px;color:#171717;border-bottom:1px solid var(--b);padding-bottom:2px;">mekratingrumhapsari@gmail.com</a>
+      <span class="btn-outline">Inquiry Form</span>
+    </div>
+  </div>
+</section>
+
+<hr>
+<div style="height:48px;background:#fff;"></div>
+
+<!-- ── ABOUT ── -->
+<div class="page-tag">About</div>
+<section class="section-sm"><div class="max-site"><p class="label" style="margin-bottom:12px;">Biography</p><h1 class="serif" style="font-size:clamp(38px,5vw,64px);letter-spacing:-.02em;line-height:1.0;">Mekratingrum Hapsari</h1></div></section>
+<hr>
+<section class="section">
+  <div class="max-site">
+    <div class="about-grid">
+      <div>
+        <p class="bio-intro">Her practice grows from a sensitivity to space, presence, and the subtle shifts of the body.</p>
+        <p class="bio-p">Mekratingrum Hapsari (b. 1995, Surakarta) is a movement-based choreographer and performer. Her work grows from careful attention to the body, space, and presence. In 2018, she participated in La Biennale College Danza in Venice, performing in works by Marie Chouinard and Daina Ashbee.</p>
+        <p class="bio-p">Since 2019, she has studied with Melati Suryodarmo and has been an active member of Studio Plesungan, Surakarta. She completed her Master of Arts at ISI Surakarta in 2024.</p>
+        <p class="bio-p">Her performance credits include <span class="bio-em">Sarung</span> by Garin Nugroho (Pesta Raya Esplanade, Singapore), and <span class="bio-em">Lapse</span> by Melati Suryodarmo, presented at Esplanade Singapore (2023), Asia TOPA Melbourne (2025), and Taipei Arts Festival at TPAC (2025).</p>
+        <div class="download-row"><span class="btn-primary">Download CV ↗</span><span class="btn-outline">Artist Statement ↗</span><span class="btn-outline">Press Kit ↗</span></div>
+      </div>
+      <div>
+        <div class="sidebar-row"><span class="sidebar-label">Based</span><span class="sidebar-val">Surakarta, Indonesia</span></div>
+        <div class="sidebar-row"><span class="sidebar-label">Born</span><span class="sidebar-val">1995, Surakarta</span></div>
+        <div class="sidebar-row"><span class="sidebar-label">Education</span><span class="sidebar-val">M.A., ISI Surakarta (2024)</span></div>
+        <div class="sidebar-row"><span class="sidebar-label">Affiliation</span><span class="sidebar-val">Studio Plesungan</span></div>
+        <div class="sidebar-row"><span class="sidebar-label">Contact</span><span class="sidebar-val" style="font-size:11px;">mekratingrumhapsari@gmail.com</span></div>
+        <div class="sidebar-row"><span class="sidebar-label">Instagram</span><span class="sidebar-val">@mingkeh_</span></div>
+        <div style="margin-top:28px;">
+          <p class="label" style="margin-bottom:16px;">Selected International Appearances</p>
+          <p style="font-size:12px;color:var(--s);margin-bottom:8px;line-height:1.6;">La Biennale di Venezia, 2018</p>
+          <p style="font-size:12px;color:var(--s);margin-bottom:8px;line-height:1.6;">Esplanade Singapore, 2021 · 2023</p>
+          <p style="font-size:12px;color:var(--s);margin-bottom:8px;line-height:1.6;">Haus der Indonesischen Kulturen, Berlin, 2022</p>
+          <p style="font-size:12px;color:var(--s);margin-bottom:8px;line-height:1.6;">Dancehouse Melbourne, 2026</p>
+          <p style="font-size:12px;color:var(--s);margin-bottom:8px;line-height:1.6;">Asia TOPA Melbourne, 2025</p>
+          <p style="font-size:12px;color:var(--s);line-height:1.6;">Taipei Arts Festival / TPAC, 2025</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr>
+<div style="height:48px;background:#fff;"></div>
+
+<!-- ── WORKS INDEX ── -->
+<div class="page-tag">Works — Full Archive</div>
+<section class="section-sm"><div class="max-site"><p class="label" style="margin-bottom:12px;">Archive</p><h1 class="serif" style="font-size:clamp(38px,5vw,64px);letter-spacing:-.02em;line-height:1.0;">Choreographic Works</h1><p style="font-size:14px;color:var(--s);margin-top:14px;max-width:400px;">Complete archive of works, 2017–present.</p></div></section>
+<hr>
+<section class="section">
+  <div class="max-site">
+    <div class="works-year-row"><div class="year-label">2026</div><div><div class="work-row"><span class="wr-title">Mekar yang Diam</span><span class="wr-type">Collaboration</span><span class="wr-venue">Dancehouse, Melbourne</span><span class="wr-arrow">→</span></div></div></div>
+    <div class="works-year-row"><div class="year-label">2024</div><div>
+      <div class="work-row"><span class="wr-title">Gereja Muda</span><span class="wr-type">Site-Specific</span><span class="wr-venue">Gereja Santo Antonius, Surakarta</span><span class="wr-arrow">→</span></div>
+      <div class="work-row"><span class="wr-title">Sawah Tanpa Manusia</span><span class="wr-type">Site-Specific</span><span class="wr-venue">Galeri Indonesia Kaya, Jakarta</span><span class="wr-arrow">→</span></div>
+    </div></div>
+    <div class="works-year-row"><div class="year-label">2023</div><div>
+      <div class="work-row"><span class="wr-title">Letak</span><span class="wr-type">Stage</span><span class="wr-venue">Festival MenTARI #3, Padang Panjang</span><span class="wr-arrow">→</span></div>
+      <div class="work-row"><span class="wr-title">Inter-in-Action</span><span class="wr-type">Stage</span><span class="wr-venue">Paradance #30, Yogyakarta</span><span class="wr-arrow">→</span></div>
+    </div></div>
+    <div class="works-year-row"><div class="year-label">2022</div><div>
+      <div class="work-row"><span class="wr-title">A Day to Remember</span><span class="wr-type">Durational</span><span class="wr-venue">Indonesia Bertutur, Bali</span><span class="wr-arrow">→</span></div>
+      <div class="work-row"><span class="wr-title">Satu Garis Menurun</span><span class="wr-type">Film</span><span class="wr-venue">Haus der Indonesischen Kulturen, Berlin</span><span class="wr-arrow">→</span></div>
+    </div></div>
+    <div class="works-year-row"><div class="year-label">2021</div><div><div class="work-row"><span class="wr-title">Thank You / Terimakasih</span><span class="wr-type">Instruction</span><span class="wr-venue">Bodies of Care, LIGNA Hamburg × Goethe-Institut, Jakarta</span><span class="wr-arrow">→</span></div></div></div>
+    <div class="works-year-row"><div class="year-label">2019</div><div><div class="work-row"><span class="wr-title">Daring</span><span class="wr-type">Stage</span><span class="wr-venue">ArtJog, Yogyakarta · TBJT, Surakarta</span><span class="wr-arrow">→</span></div></div></div>
+    <div class="works-year-row"><div class="year-label">2018–2017</div><div>
+      <div class="work-row"><span class="wr-title">Ngawang</span><span class="wr-type">Stage</span><span class="wr-venue">Surakarta</span><span class="wr-arrow">→</span></div>
+      <div class="work-row"><span class="wr-title">Wingking</span><span class="wr-type">Stage</span><span class="wr-venue">Surakarta</span><span class="wr-arrow">→</span></div>
+    </div></div>
+  </div>
+</section>
+
+<hr>
+<div style="height:48px;background:#fff;"></div>
+
+<!-- ── WORK DETAIL ── -->
+<div class="page-tag">Work Detail — Mekar yang Diam</div>
+<div style="padding:18px 48px 6px;"><span class="label">← Works</span></div>
+<div class="work-detail-header">
+  <div><div class="wd-year">2026</div><h1 class="wd-title">Mekar yang Diam</h1></div>
+  <div>
+    <div class="wd-meta-row"><span class="wd-meta-label">Year</span><span class="wd-meta-val">2026</span></div>
+    <div class="wd-meta-row"><span class="wd-meta-label">Format</span><span class="wd-meta-val">Collaboration</span></div>
+    <div class="wd-meta-row"><span class="wd-meta-label">Duration</span><span class="wd-meta-val">approx. 50 minutes</span></div>
+  </div>
+</div>
+<div class="img-ph" style="height:400px;margin:0;"><span>Mekar yang Diam, Dancehouse Melbourne, March 2026 — documentation</span></div>
+<div class="work-body-grid">
+  <div class="work-desc">
+    <p>Mekar yang Diam (Silent Bloom) is a quiet duet about separation and presence. The phrase refers to something that becomes beautiful when no one is watching.</p>
+    <p>In this work, two bodies share the same space without trying to become one or confront each other. They move side by side, following their own rhythms while remaining aware of the other. Connection appears without direct contact, and distance becomes an active part of the relationship.</p>
+    <p>Through stillness, duration, and careful attention, the work invites the audience to witness a shared landscape where two beings coexist — grounded, quiet, and alive — allowing something fragile to slowly bloom in silence.</p>
+  </div>
+  <div>
+    <p class="credits-title">Credits</p>
+    <div class="credit-row"><span class="credit-role">Choreographers/Performers</span><span class="credit-name">Yuiko Masukawa, Mekratingrum Hapsari</span></div>
+    <div class="credit-row"><span class="credit-role">Composer</span><span class="credit-name">Rama Parwata</span></div>
+    <div class="credit-row"><span class="credit-role">Costume Designer</span><span class="credit-name">Jack Hancock</span></div>
+    <div class="credit-row"><span class="credit-role">Lighting Designer</span><span class="credit-name">Alexander Nguyen</span></div>
+    <div class="credit-row"><span class="credit-role">Producer (LGI)</span><span class="credit-name">Estelle Conley</span></div>
+    <div style="margin-top:32px;">
+      <p class="credits-title">Presented at</p>
+      <div>
+        <p class="label" style="margin-bottom:4px;">Naarm × Solo Dance Exchange</p>
+        <p style="font-size:13px;color:#171717;">Dancehouse — Sylvia Staehli Theatre</p>
+        <p style="font-size:11px;color:var(--t);margin-top:3px;">Melbourne, Australia · 2026</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr>
+<div style="height:48px;background:#fff;"></div>
+
+<!-- ── PERFORMANCES ── -->
+<div class="page-tag">Performances Archive</div>
+<section class="section-sm"><div class="max-site"><p class="label" style="margin-bottom:12px;">Archive</p><h1 class="serif" style="font-size:clamp(38px,5vw,64px);letter-spacing:-.02em;line-height:1.0;">Performances</h1></div></section>
+<hr>
+<section class="section">
+  <div class="max-site">
+    <div class="perf-header-row"><span class="ph-cell">Year</span><span class="ph-cell">Work</span><span class="ph-cell">Director / Choreographer</span><span class="ph-cell">Venue / Event</span></div>
+    <div class="perf-row"><span class="pr-year">2025</span><span class="pr-work">Lapse</span><span class="pr-dir">Melati Suryodarmo</span><span class="pr-venue">AsiaTOPA, Melbourne</span></div>
+    <div class="perf-row"><span class="pr-year"></span><span class="pr-work">Lapse</span><span class="pr-dir">Melati Suryodarmo</span><span class="pr-venue">Taipei Arts Festival / TPAC, Taiwan</span></div>
+    <div class="perf-row"><span class="pr-year">2024</span><span class="pr-work">Dear Pina…</span><span class="pr-dir">Nina Dipla</span><span class="pr-venue">GIK–UGM, Yogyakarta</span></div>
+    <div class="perf-row"><span class="pr-year"></span><span class="pr-work">Neraka Juga Hijau</span><span class="pr-dir">Hartati</span><span class="pr-venue">Indonesia Bertutur, Bali</span></div>
+    <div class="perf-row"><span class="pr-year">2023</span><span class="pr-work">Lapse</span><span class="pr-dir">Melati Suryodarmo</span><span class="pr-venue">Esplanade, Singapore</span></div>
+    <div class="perf-row"><span class="pr-year"></span><span class="pr-work">Whisper</span><span class="pr-dir">Katsura Kan</span><span class="pr-venue">Solo Butoh #3, Surakarta</span></div>
+    <div class="perf-row"><span class="pr-year">2021</span><span class="pr-work">Sarung (Short Dance Film)</span><span class="pr-dir">Garin Nugroho</span><span class="pr-venue">Pesta Raya — Esplanade, Singapore</span></div>
+    <div class="perf-row"><span class="pr-year">2018</span><span class="pr-work">New Creation</span><span class="pr-dir">Daina Ashbee</span><span class="pr-venue">La Biennale College Danza, Venice</span></div>
+    <div class="perf-row"><span class="pr-year"></span><span class="pr-work">24 Preludes de Chopin</span><span class="pr-dir">Marie Chouinard</span><span class="pr-venue">La Biennale College Danza, Venice</span></div>
+  </div>
+</section>
+
+<hr>
+<div style="height:48px;background:#fff;"></div>
+
+<!-- ── PRESS ── -->
+<div class="page-tag">Press</div>
+<section class="section-sm"><div class="max-site" style="display:flex;justify-content:space-between;align-items:flex-end;"><div><p class="label" style="margin-bottom:12px;">Documentation</p><h1 class="serif" style="font-size:clamp(38px,5vw,64px);letter-spacing:-.02em;line-height:1.0;">Press &<br>Publications</h1></div><span class="btn-outline">Download Press Kit ↗</span></div></section>
+<hr>
+<section class="section">
+  <div class="max-site">
+    <div class="press-grid">
+      <div class="press-card"><div class="pc-meta"><span class="pc-pub">Dancehouse Melbourne</span><span class="pc-type">Program Text · 2026</span></div><h2 class="pc-title">Mekar yang Diam — Relation forms without touch</h2><p class="pc-excerpt">The bodies do not aim to become one, nor do they confront each other. Instead, they exist side by side, moving as separate lines shaped by the same environment.</p></div>
+      <div class="press-card" style="background:var(--c2);"><div class="pc-meta"><span class="pc-pub">Radar Solo / Jawa Pos</span><span class="pc-type">Feature · 2024</span></div><h2 class="pc-title">Gereja Muda — Mekratingrum Hapsari</h2><p class="pc-excerpt">A feature on the choreographic work Gereja Muda and its spiritual and performative inquiries into space, presence, and youth.</p></div>
+      <div class="press-card" style="background:var(--c2);"><div class="pc-meta"><span class="pc-pub">POOL Film Festival Berlin</span><span class="pc-type">Screening · 2023</span></div><h2 class="pc-title">International Selection — POOL Movement Art Film Festival</h2><p class="pc-excerpt">Satu Garis Menurun selected for the POOL – Movement Art Film Festival, Berlin, Germany.</p></div>
+      <div class="press-card"><div class="pc-meta"><span class="pc-pub">tatkala.co</span><span class="pc-type">Article · 2022</span></div><h2 class="pc-title">Proses Kreatif Mekratingrum Hapsari</h2><p class="pc-excerpt">Mike membawa rekan-rekannya untuk bermain dengan mata dan tatapan — emosi yang lebih luas dari jangkauan gerak.</p></div>
+    </div>
+  </div>
+</section>
+
+<hr>
+<div style="height:48px;background:#fff;"></div>
+
+<!-- ── CONTACT ── -->
+<div class="page-tag">Contact</div>
+<section class="section-sm"><div class="max-site"><p class="label" style="margin-bottom:12px;">Get in touch</p><h1 class="serif" style="font-size:clamp(38px,5vw,64px);letter-spacing:-.02em;line-height:1.0;">Contact</h1></div></section>
+<hr>
+<section class="section">
+  <div class="max-site">
+    <div class="contact-grid">
+      <div>
+        <div class="contact-meta-block"><p class="contact-section-label">Email</p><a class="contact-email">mekratingrumhapsari@gmail.com</a></div>
+        <div class="contact-meta-block"><p class="contact-section-label">Instagram</p><p style="font-size:13px;color:var(--s);">@mingkeh_</p></div>
+        <div class="contact-meta-block"><p class="contact-section-label">Based</p><p style="font-size:13px;color:var(--s);">Surakarta, Indonesia</p></div>
+        <div class="contact-meta-block"><p class="contact-section-label">Downloads</p>
+          <p style="font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--t);margin-bottom:8px;">Curriculum Vitae ↗</p>
+          <p style="font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--t);margin-bottom:8px;">Artist Statement ↗</p>
+          <p style="font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--t);">Press Kit (ZIP) ↗</p>
+        </div>
+        <div style="padding-top:18px;border-top:1px solid var(--b);"><p style="font-size:11px;color:var(--t);line-height:1.7;">Response time: 3–5 business days.</p></div>
+      </div>
+      <div>
+        <p class="label" style="margin-bottom:24px;">Send an Inquiry</p>
+        <div class="form-row"><div><label class="form-label">Name *</label><input class="form-input" placeholder="Your full name" type="text" readonly></div><div><label class="form-label">Email *</label><input class="form-input" placeholder="your@email.com" type="text" readonly></div></div>
+        <div class="form-group"><label class="form-label">Organization</label><input class="form-input" placeholder="Theater, festival, institution name" type="text" readonly></div>
+        <div class="form-group"><label class="form-label">Type of Inquiry *</label><input class="form-input" value="Stage Booking / Programming" type="text" readonly></div>
+        <div class="form-group"><label class="form-label">Message *</label><textarea class="form-textarea" placeholder="Describe your inquiry, including timeline and context." readonly></textarea></div>
+        <div style="display:flex;align-items:center;gap:20px;"><span class="btn-primary">Send Inquiry</span><span style="font-size:11px;color:var(--t);">Or email directly</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="max-site">
+    <div class="footer-grid">
+      <div><p class="footer-name">Mekratingrum<br>Hapsari</p><p class="footer-sub">Movement-based choreographer, dancer, and performance artist. Based in Surakarta, Indonesia.</p></div>
+      <div><p class="footer-nav-label">Navigate</p><nav class="footer-nav"><a>About</a><a>Works</a><a>Performances</a><a>Residencies</a><a>Press</a><a>Journal</a><a>Contact</a></nav></div>
+      <div><p class="footer-nav-label">Contact</p><div class="footer-contact"><a>mekratingrumhapsari@gmail.com</a><a>@mingkeh_</a><span>Surakarta, Indonesia</span></div><div style="margin-top:20px;"><span class="footer-dl-link">Download CV ↗</span><span class="footer-dl-link">Artist Statement ↗</span><span class="footer-dl-link">Press Kit ↗</span></div></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Mekratingrum Hapsari. All rights reserved.</span><span>Surakarta · Venice · Singapore · Melbourne · Berlin</span></div>
+  </div>
+</footer>
+
+</div>
